@@ -1,6 +1,8 @@
 package br.com.carlosv.ui.custom.input;
 
 import br.com.carlosv.model.Space;
+import br.com.carlosv.service.EventEnum;
+import br.com.carlosv.service.EventListener;
 
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
@@ -8,7 +10,7 @@ import javax.swing.event.DocumentListener;
 import java.awt.Dimension;
 import java.awt.Font;
 
-public class NumberText extends JTextField {
+public class NumberText extends JTextField implements EventListener {
 
     private final Space space;
 
@@ -48,5 +50,10 @@ public class NumberText extends JTextField {
                 changeSpace();
             }
         });
+    }
+
+    @Override
+    public void update(EventEnum eventType) {
+        if(eventType.equals(EventEnum.CLEAR_SPACE) && this.isEnabled()) this.setText("");
     }
 }
